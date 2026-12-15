@@ -10,7 +10,8 @@ First-release learning implementation, with explicit scope below. This is one in
 
 ## Features
 
-- Native Qt image window
+- Ready-to-export preview at launch
+- Optional four-sample antialiasing
 - Sphere intersections
 - Diffuse/specular light and hard shadows
 - PNG render export
@@ -34,11 +35,11 @@ Commands run from the repository root. Lines marked for a particular operating s
 
 ## Example workflow
 
-Render light x=2, export PNG, then compare with x=-3 to inspect highlight/shadow movement.
+Compare the initial light position of x=2 with x=-3 to inspect highlight and shadow movement. Enable Smooth edges and render again to compare four subpixel samples with the default single-sample preview. Export either view as a PNG.
 
 ## Architecture, configuration, and data
 
-main.cpp traces one ray per pixel through a fixed 640×400 scene containing two spheres and a large ground sphere. It selects nearest positive intersections, computes normal/light directions, checks shadow occlusion, and combines ambient/diffuse/specular terms. A text field controls light x from -5 to 5. Tests verify known hit/miss distances and nonuniform image output.
+main.cpp traces one or four rays per pixel through a fixed 640×400 scene containing two spheres and a large ground sphere. It selects nearest positive intersections, computes normal/light directions, checks shadow occlusion, and combines ambient/diffuse/specular terms. The light's horizontal position accepts values from -5 to 5. Tests cover nearest positive hits, inside-sphere rays, misses, light movement, supersampling, and PNG round-tripping.
 
 ## Verification
 
@@ -54,7 +55,7 @@ See [validation record](docs/VALIDATION.md) for observed checks and their limits
 
 ## Limitations and next steps
 
-Fixed scene/camera/materials/resolution, one sample per pixel, no reflections, refraction, recursion, anti-aliasing, physically based color, or scene import. Rendering blocks the UI briefly. PNG export replaces the chosen file.
+The scene, camera, materials, and resolution are fixed. The renderer uses direct lighting and has no reflection, refraction, or scene import. Rendering blocks the UI briefly. PNG export replaces the chosen file.
 
 ## Troubleshooting
 
